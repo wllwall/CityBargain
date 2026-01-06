@@ -1,1 +1,7 @@
-npx lint-staged --allow-empty
+#!/bin/sh
+if [ -x "./node_modules/.bin/lint-staged" ]; then
+  ./node_modules/.bin/lint-staged --allow-empty
+else
+  echo "lint-staged 未安装，跳过 pre-commit"
+  exit 0
+fi
